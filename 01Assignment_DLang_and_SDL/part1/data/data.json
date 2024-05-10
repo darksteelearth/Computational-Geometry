@@ -1,0 +1,22 @@
+{
+    "cars": {
+        "Nissan": [
+            {"model":"Sentra", "doors":4},
+            {"model":"Maxima", "doors":4},
+            {"model":"Skyline", "doors":2}
+        ],
+        "Ford": [
+            {"model":"Taurus", "doors":4},
+            {"model":"Escort", "doors":4},
+            {"model":"Bronco", "doors":2}
+        ],
+        "Honda": [
+            {"model":"Civic", "doors":4},
+            {"model":"CR-V", "doors":4}
+        ],
+        "Toyota": [
+            {"model":"Camry", "doors":4},
+            {"model":"Corolla", "doors":4}
+        ]
+    }
+}
