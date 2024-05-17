@@ -143,7 +143,6 @@ void HandleGraphics(SDL_Renderer* renderer){
 /// otherwise searching for the entry in a debugger.
 void main(string[] args)
 {
-
     // Setup which functions to call to handle various events
     myApp.SetEventHandler(&HandleEvents); 
     myApp.SetKeyboardHandler(&HandleKeyboard); 
