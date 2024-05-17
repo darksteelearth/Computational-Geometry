@@ -19,13 +19,13 @@ void main(){
 
 	// If the above is confusing comment it out, and
 	// try a small sample like this below.
-//	string s = myFile.byLine.joiner("\n");
-//	writeln(s); 
-	
-	// You can then practice parsing the jSON contents
-	 auto j=parseJSON(jsonFileContents);
+	//	string s = myFile.byLine.joiner("\n");
+	//	writeln(s); 
 
- 	// I think it's useful to then print the data
+	// You can then practice parsing the jSON contents
+	auto j=parseJSON(jsonFileContents);
+
+	// I think it's useful to then print the data
 	// for debugging pursues.
 	// Uncomment below if it's useful.
 	// 
@@ -41,5 +41,14 @@ void main(){
 	// writeln(j.object.keys());
 	// writeln(j["cars"].object.keys());
 
+	writeln("Four-door cars:");
 
+	foreach (make; j["cars"].object.keys())
+	{
+		auto fourDoorCars = j["cars"][make].array
+			.filter!(model => model["doors"].get!int == 4)
+			.map!(model => make ~ " " ~ model["model"].get!string);
+
+		writeln(fourDoorCars.join(", "));
+	}
 }
