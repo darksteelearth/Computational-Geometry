@@ -1,11 +1,12 @@
 # TODO Please edit the following information in your assignment
 
-- Name:
+- Name: Jeffrey Chin
 - How many hours did it take you to complete this assignment?
-- Did you collaborate with any other students/TAs/Professors?
+  - I spent about 2 hours every day on this assignment for 8 days, so it took me about 16 hours total.
+- Did you collaborate with any other students/TAs/Professors? No.
 - Did you use any external resources? (Cite them below)
-  - tbd
-  - tbd
+  - https://dlang.org/phobos/ (library reference)
+  - https://tour.dlang.org/ (used for code samples/exercises)
 - (Optional) What was your favorite part of the assignment?
 - (Optional) How would you improve the assignment?
 
