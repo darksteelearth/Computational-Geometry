@@ -20,8 +20,8 @@ Some additional resources to help you through this lab assignment
 
 | D related links                                   | Description                       |
 | --------------------------------------------------  | --------------------------------- |
-| [My D Language Youtube Series]([https://www.youtube.com/playlist?list=PLvv0ScY6vfd8j-tlhYVPYgiIyXduu6m-L](https://www.youtube.com/playlist?list=PLvv0ScY6vfd9Fso-3cB4CGnSlW0E4btJV)) | My video series playlist for learning D |
-| [D Library Reference]([https://en.cppreference.com/w/](https://dlang.org/phobos/index.html))      | Definitive, more encyclopedic guide to D standard library (less beginner focused, but excellent technically) |
+| [My D Language Youtube Series](https://www.youtube.com/playlist?list=PLvv0ScY6vfd9Fso-3cB4CGnSlW0E4btJV) | My video series playlist for learning D |
+| [D Library Reference](https://dlang.org/phobos/index.html)      | Definitive, more encyclopedic guide to D standard library (less beginner focused, but excellent technically) |
 
 ## Description
 
