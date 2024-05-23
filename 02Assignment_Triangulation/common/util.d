@@ -19,7 +19,7 @@ struct Vector2f{
 
     /// Copy Constructor
     /// Not truly needed, but in general I like to implement copy constructor explicitly so you know that copies are indeed allowed
-    this(ref return scope Vector2f rhs){
+    this(const ref return scope Vector2f rhs){
         x = rhs.x;
         y = rhs.y;
 	}
