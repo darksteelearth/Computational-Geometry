@@ -2,14 +2,17 @@
 
 *TODO*: Please edit the following information in your assignment
 
-* Name: 
-* How many hours did it take you to complete this assignment? 
-* Did you collaborate or share ideas with any other students/TAs/Professors? 
+* Name: Jeffrey Chin
+* How many hours did it take you to complete this assignment?
+  * It took me about 15-20 hours to complete this assignment (3-4 hours per day for 5 days)
+* Did you collaborate or share ideas with any other students/TAs/Professors?
+  * I did not collaborate with others on this assignment.
 * Did you use any external resources? 
-  * (tbd if any)
-  * (tbd if any)
-  * (tbd if any)
+  * https://doi.org/10.1111/tgis.12673 - Research article on azul
+  * https://www.youtube.com/watch?v=hTJFcHutls8 - Ear Clipping Implementation in C#
+  * https://dlang.org/library/std/range/iota.html - Function std.range.iota
 * (Optional) What was the most interesting part of the assignment? How would you improve this assignment?
+  * I thought it was interesting to see the resulting triangulations for various polygons using the ear clipping algorithm. I wonder if it is possible to add points to a polygon by clicking in the window, which would then dynamically update the triangulation.
 
 # Assignment
 
