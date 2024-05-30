@@ -2,6 +2,8 @@ module main;
 
 // D standard library imports
 import std.stdio;
+import std.math;
+import std.algorithm;
 // Third party and dependency imports
 import bindbc.sdl;
 // Imports from our project
@@ -51,10 +53,19 @@ Vector2f[] LoadVerticesFromFile(string filename){
 
 
 // Optional helper function you can implement to find an 'extreme'.
-size_t FindIndexOfLeftMostPoint(Vector2f[] vertices){
-   int minXIndex = 0;
+size_t FindIndexOfLeftMostPoint(Vector2f[] vertices)
+{
+    size_t minXIndex = 0;
 
-   return minXIndex;
+    foreach (index, point; vertices)
+    {
+        if (point.x < vertices[minXIndex].x)
+        {
+            minXIndex = index;
+        }
+    }
+
+    return minXIndex;
 }
 
 // Can be a helpful way to store orientaiton
@@ -66,6 +77,64 @@ int GetOrientation(Vector2f p, Vector2f q, Vector2f r){
 	return 0;
 }
 
+// Calculates the angle formed by vectors ab and bc, in radians
+double getAngleRadians(Vector2f a, Vector2f b, Vector2f c)
+{
+    if (a == c)
+    {
+        return PI; // Since this function is mainly used to calculate minimum angles, pi is returned instead of 0
+    }
+
+    Vector2f u = Vector2f(b.x - a.x, b.y - a.y);
+    Vector2f v = Vector2f(c.x - b.x, c.y - b.y);
+
+    float dotProduct = Dot(u, v);
+
+    double angle = acos(dotProduct / (u.Magnitude() * v.Magnitude()));
+    return angle;
+}
+
+// Calculates the polar angle (in radians) of a point relative to the given origin
+double getPolarAngleRadians(Vector2f p, Vector2f origin)
+{
+    double deltaX = p.x - origin.x;
+    double deltaY = p.y - origin.y;
+
+    double angle = atan2(deltaY, deltaX);
+    return angle;
+}
+
+// Sorts a set of points by their polar angles
+void sortPointsByPolarAngle(Vector2f[] points)
+{
+    size_t indexOfLeftmostPoint = FindIndexOfLeftMostPoint(points);
+    Vector2f origin = points[indexOfLeftmostPoint];
+    points.sort!((a, b) => getPolarAngleRadians(a, origin) < getPolarAngleRadians(b, origin));
+}
+
+// Finds the index of the point in 'points' that forms the largest polar angle relative to the given origin
+size_t getIndexFormingMaxAngle(Vector2f origin, Vector2f[] points)
+{
+    size_t index = 0;
+    double maxPolarAngle = getPolarAngleRadians(points[index], origin);
+
+    foreach (i, point; points)
+    {
+        if (point == origin) 
+        {
+            continue;
+        }
+
+        double angle = getPolarAngleRadians(point, origin);
+        if (angle > maxPolarAngle)
+        {
+            maxPolarAngle = angle;
+            index = i;
+        }
+    }
+
+    return index;
+}
 
 // TODO: Implement however you like
 //       Ideally, take in a set of vertices, and return the set of vertices (or edges)
@@ -74,10 +143,47 @@ int GetOrientation(Vector2f p, Vector2f q, Vector2f r){
 // NOTE: I recommend some helper function to find the 'extremes' to start the algorithm.
 // NOTE: I recommend some helper function to find the 'orientation' of the points.
 //       We have cross product which we can use to help us determine orientation.
-int[] ConvexHull_JarvisMarch(ref Vector2f[] vertices){
+int[] ConvexHull_JarvisMarch(ref Vector2f[] vertices)
+{
     // Store the order of the vertices to create the triangulation
     int[] resultIndices;
-   
+
+    sortPointsByPolarAngle(vertices);
+
+    size_t indexOfLeftmostPoint = FindIndexOfLeftMostPoint(vertices);
+    size_t indexFormingMaxAngle = getIndexFormingMaxAngle(vertices[indexOfLeftmostPoint], vertices);
+
+    // Store the indices of the first and second points of the hull
+    resultIndices ~= cast(int) indexOfLeftmostPoint;
+    resultIndices ~= cast(int) indexFormingMaxAngle;
+
+    while (true)
+    {
+        // Points a and b form the anchor edge
+        Vector2f a = vertices[resultIndices[$ - 2]];
+        Vector2f b = vertices[resultIndices[$ - 1]];
+
+        size_t indexFormingMinAngle = 0;
+        double minAngle = getAngleRadians(a, b, vertices[indexFormingMinAngle]);
+
+        foreach (i, point; vertices)
+        {
+            double angle = getAngleRadians(a, b, point);
+            if (angle < minAngle)
+            {
+                minAngle = angle;
+                indexFormingMinAngle = i;
+            }
+        }
+
+        resultIndices ~= cast(int) indexFormingMinAngle; // index of the next point on the hull
+
+        if (indexFormingMinAngle == 0) // the algorithm has returned to the initial point
+        {
+            break;
+        }
+    }
+
     return resultIndices;
 }
 
