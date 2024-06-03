@@ -73,8 +73,9 @@ enum ORIENTATION{COLLINEAR, CLOCKWISE, COUNTERCLOCKWISE};
 
 // Another suggested helper function you could implement
 int GetOrientation(Vector2f p, Vector2f q, Vector2f r){
-	// TODO
-	return 0;
+    int position = isLeft(p, q, r);
+    if (position == 0) return ORIENTATION.COLLINEAR;
+    return position > 0 ? ORIENTATION.CLOCKWISE : ORIENTATION.COUNTERCLOCKWISE;
 }
 
 // Calculates the angle formed by vectors ab and bc, in radians
@@ -148,40 +149,49 @@ int[] ConvexHull_JarvisMarch(ref Vector2f[] vertices)
     // Store the order of the vertices to create the triangulation
     int[] resultIndices;
 
-    sortPointsByPolarAngle(vertices);
+    if (vertices.length < 3) // The hull must have at least 3 points
+    {
+        return resultIndices;
+    }
 
     size_t indexOfLeftmostPoint = FindIndexOfLeftMostPoint(vertices);
-    size_t indexFormingMaxAngle = getIndexFormingMaxAngle(vertices[indexOfLeftmostPoint], vertices);
+    size_t currentIndex = indexOfLeftmostPoint;
+    size_t candidateIndex = currentIndex + 1; // An index other than the current index
 
-    // Store the indices of the first and second points of the hull
-    resultIndices ~= cast(int) indexOfLeftmostPoint;
-    resultIndices ~= cast(int) indexFormingMaxAngle;
+    // Store the index of the leftmost point
+    resultIndices ~= cast(int) currentIndex;
 
     while (true)
     {
-        // Points a and b form the anchor edge
-        Vector2f a = vertices[resultIndices[$ - 2]];
-        Vector2f b = vertices[resultIndices[$ - 1]];
-
-        size_t indexFormingMinAngle = 0;
-        double minAngle = getAngleRadians(a, b, vertices[indexFormingMinAngle]);
-
         foreach (i, point; vertices)
         {
-            double angle = getAngleRadians(a, b, point);
-            if (angle < minAngle)
+            if (candidateIndex >= vertices.length)
             {
-                minAngle = angle;
-                indexFormingMinAngle = i;
+                candidateIndex = 0;
+            }
+
+            if (i == currentIndex || i == candidateIndex)
+            {
+                continue;
+            }
+
+            // Perform an orientation test to determine the index of the next candidate point
+            int orientation = GetOrientation(vertices[currentIndex], point, vertices[candidateIndex]);
+
+            if (orientation == ORIENTATION.COUNTERCLOCKWISE)
+            {
+                candidateIndex = i;
             }
         }
 
-        resultIndices ~= cast(int) indexFormingMinAngle; // index of the next point on the hull
-
-        if (indexFormingMinAngle == 0) // the algorithm has returned to the initial point
+        if (candidateIndex == indexOfLeftmostPoint) // The algorithm has returned to the initial point
         {
             break;
         }
+
+        currentIndex = candidateIndex;
+        resultIndices ~= cast(int) candidateIndex;
+        candidateIndex++;
     }
 
     return resultIndices;
@@ -253,6 +263,7 @@ void main(string[] args)
     // Load our data
     vertices = LoadVerticesFromFile(args[1]);
     writeln(vertices);
+    writeln(ConvexHull_JarvisMarch(vertices));
     // Setup which functions to call to handle various events
     myApp.SetEventHandler(&HandleEvents); 
     myApp.SetKeyboardHandler(&HandleKeyboard); 
