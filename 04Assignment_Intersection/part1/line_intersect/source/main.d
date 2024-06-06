@@ -15,11 +15,60 @@ App myApp;
 
 
 /// Intersection equation
-Point intersectLine(Point p0, Point p1, Point p2, Point p3){
+Point intersectLine(Point p0, Point p1, Point p2, Point p3)
+{
+    // Differences in x- and y-coordinates
+    double deltaX1 = p1.x - p0.x;
+    double deltaY1 = p1.y - p0.y;
+    double deltaX2 = p3.x - p2.x;
+    double deltaY2 = p3.y - p2.y;
 
-    // TODO:
+    // If both lines are parallel and vertical
+    if (deltaX1 == 0 && deltaX2 == 0)
+    {
+        return Point(double.nan, double.nan);
+    }
 
-    Point result = Point(0,0);
+    // If one line is vertical
+    if (deltaX1 == 0 || deltaX2 == 0)
+    {
+        double m, b, x, y;
+
+        if (deltaX1 == 0)
+        {
+            m = deltaY2 / deltaX2;
+            b = p2.y - (m * p2.x);
+            x = p0.x;
+        }
+
+        else if (deltaX2 == 0)
+        {
+            m = deltaY1 / deltaX1;
+            b = p0.y - (m * p0.x);
+            x = p2.x;
+        }
+
+        y = m * x + b;
+        return Point(x, y);
+    }
+
+    // Calculate slopes
+    double m1 = deltaY1 / deltaX1;
+    double m2 = deltaY2 / deltaX2;
+
+    // If lines are parallel
+    if (m1 == m2)
+    {
+        return Point(double.nan, double.nan);
+    }
+
+    // Calculate y-intercepts
+    double b1 = p0.y - (m1 * p0.x);
+    double b2 = p2.y - (m2 * p2.x);
+
+    double x = (b2 - b1) / (m1 - m2);
+    double y = m1 * x + b1;
+    Point result = Point(x, y);
 
     return result;
 }

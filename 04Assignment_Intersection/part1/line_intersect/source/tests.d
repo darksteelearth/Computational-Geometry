@@ -13,10 +13,10 @@ struct Rect{
 }
 
 bool AABBTest(Rect r1, Rect r2){
+    bool collisionX = r1.x + r1.w >= r2.x && r2.x + r2.w >= r1.x; // x-axis collision
+    bool collisionY = r1.y + r1.h >= r2.y && r2.y + r2.h >= r1.y; // y-axis collision
 
-    // TODO
-
-    return false;
+    return collisionX && collisionY;
 }
 
 bool inRange(float value, float min, float max){
@@ -34,9 +34,10 @@ bool PointInRectangle(Point p, Rect r){
     // |
     // v
 
-    // TODO:
+    bool overlapX = inRange(p.x, r.x, r.x + r.w);
+    bool overlapY = inRange(p.y, r.y, r.y + r.h);
 
-    return false;
+    return overlapX && overlapY;
 }
 
 unittest{
