@@ -2,11 +2,13 @@
 
 *TODO*: Please edit the following information in your assignment
 
-* Name: 
-* How many hours did it take you to complete this assignment? 
-* Did you collaborate or share ideas with any other students/TAs/Professors? 
+* Name: Jeffrey Chin
+* How many hours did it take you to complete this assignment?
+  * I completed this assignment in about 4 hours.
+* Did you collaborate or share ideas with any other students/TAs/Professors?
+  * I did not collaborate with others on this assignment. 
 * Did you use any external resources? 
-  * (tbd if any)
+  * [Collision detection](https://learnopengl.com/In-Practice/2D-Game/Collisions/Collision-detection)
   * (tbd if any)
   * (tbd if any)
 * (Optional) What was the most interesting part of the assignment? How would you improve this assignment?
