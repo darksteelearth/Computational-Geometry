@@ -4,6 +4,8 @@ module pathfinding;
 import bindbc.sdl;
 
 import std.stdio;
+import std.container;
+import std.math;
 
 // A node structure for each node in the A* graph search.
 // Calling this a 'node' is accurate, but we might more generally
@@ -92,6 +94,34 @@ struct Node{
     }
 };
 
+// Helper method to calculate the Manhattan distance between two points
+float distance(int x1, int y1, int x2, int y2) {
+    return abs(x2 - x1) + abs(y2 - y1);
+}
+
+// Helper method to compare the global scores of two nodes. 
+// Ties are broken by comparing distances of both nodes from the goal.
+int compareNodes(const ref Node a, const ref Node b, int goalX, int goalY)
+{
+    if (a.globalScore < b.globalScore)
+    {
+        return 1;
+    }
+
+    if (a.globalScore == b.globalScore)
+    {
+        float distA = distance(a.x, a.y, goalX, goalY);
+        float distB = distance(b.x, b.y, goalX, goalY);
+
+        if (distA <= distB)
+        {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
 // Grid for drawing the graph
 struct Grid{
 	int mXDimensions =40;
@@ -128,11 +158,11 @@ struct Grid{
                     Node* current = GetNodePointer(x,y);
                     if(x-1 > -1)
     					current.AddNeighbor(GetNodePointer(x-1,y));
-                    if(x+1 < mXDimensions-1)
+                    if(x+1 <= mXDimensions-1)
     					current.AddNeighbor(GetNodePointer(x+1,y));
                     if(y-1 > -1)
     					current.AddNeighbor(GetNodePointer(x,y-1));
-                    if(y+1 < mYDimensions-1)
+                    if(y+1 <= mYDimensions-1)
     				    current.AddNeighbor(GetNodePointer(x,y+1));
 				}
 			}
@@ -175,12 +205,34 @@ struct Grid{
         }
     }
 
+    // Helper method to clear the existing path on the grid
+    void resetGrid()
+    {
+        foreach (ref node; mConnectivityMatrix)
+        {
+            node.mParent = null;
+            node.globalScore = 99999999.0f;
+            node.localScore = 99999999.0f;
+            if (node.mValue == 3 || node.mValue == 2)
+            {
+                node.mValue = 0;
+            }
+        }
+    }
+
 	// Set the goal for A* algorithm to run
 	void SetGoal(int mouseX, int mouseY){
+        resetGrid();
         // Determine the X and Y Cell that was clicked
         int xCell = mouseX / mCellSize;	
         int yCell = mouseY / mCellSize;	
         writeln(xCell,"," , yCell);;
+
+        // Prevent setting a goal outside of the window bounds, which can happen when dragging the mouse
+        if (xCell >= mXDimensions || yCell >= mYDimensions || xCell < 0 || yCell < 0) 
+        {
+            return;
+        }
         
         // Set the new goal state
         // Note: The goal cannot be an obstacle
@@ -197,14 +249,80 @@ struct Grid{
 
 	// TODO: Implement the A* path finding algorithm on the grid from 
 	// 			 a start to a finish
-	void RunAStar(int startX, int startY, int goalX, int goalY){
-       Node* start  = GetNodePointer(startX,startY); 
-       Node* end    = GetNodePointer(startX,startY); 
+	void RunAStar(int startX, int startY, int goalX, int goalY)
+    {
+        Node* start = GetNodePointer(startX, startY);
+        Node* goal = GetNodePointer(goalX, goalY);
 
-       // Note: You're welcome to implement this as you like
-       //       A priority queue may be useful, but you can also use vectors, lists, sets, etc.
-       
-	}
+        // Note: You're welcome to implement this as you like
+        //       A priority queue may be useful, but you can also use vectors, lists, sets, etc.
+
+        if (goal.mValue == 1)
+        { // If the goal is an obstacle
+            writeln("No path found.");
+            return;
+        }
+
+        auto openList = redBlackTree!((a, b) => compareNodes(a, b, goalX, goalY), Node);
+        bool[Node] closedList;
+
+        start.localScore = 0;
+        start.globalScore = distance(startX, startY, goalX, goalY);
+        openList.insert(*start);
+
+        while (!openList.empty)
+        {
+            // Retrieve the node with the lowest global score
+            Node* curr = GetNodePointer(openList.front.x, openList.front.y);
+
+            if (curr.x == goal.x && curr.y == goal.y) // The path has been found
+            {
+                drawPath(goal);
+                return;
+            }
+
+            openList.removeFront();
+            closedList[*curr] = true;
+
+            foreach (neighbor; curr.mAdjacentNeighbors.keys())
+            {
+                Node* node = GetNodePointer(neighbor.x, neighbor.y);
+
+                if (*node in closedList)
+                {
+                    continue;
+                }
+
+                float newLocalScore = curr.localScore + 1;
+
+                if (newLocalScore < node.localScore)
+                {
+                    node.mParent = curr;
+                    node.localScore = newLocalScore;
+                    float heuristic = distance(node.x, node.y, goal.x, goal.y);
+                    node.globalScore = newLocalScore + heuristic;
+
+                    if (!(*node in openList))
+                    {
+                        openList.insert(*node);
+                    }
+                }
+            }
+        }
+
+        writeln("No path found.");
+    }
+
+    // Helper method to visualize the path from the start to the goal
+    void drawPath(Node* goal)
+    {
+        Node* curr = goal;
+        while (curr)
+        {
+            curr.mValue = 3;
+            curr = curr.mParent;
+        }
+    }
 
 	// Draw a square grid
     // This function is somewhat trivial because we can just loop through
