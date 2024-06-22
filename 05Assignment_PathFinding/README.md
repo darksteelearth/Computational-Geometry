@@ -2,13 +2,16 @@
 
 *TODO*: Please edit the following information in your assignment
 
-* Name: 
-* How many hours did it take you to complete this assignment? 
-* Did you collaborate or share ideas with any other students/TAs/Professors? 
+* Name: Jeffrey Chin
+* How many hours did it take you to complete this assignment?
+  * It took me about 20 hours to complete this assignment.
+* Did you collaborate or share ideas with any other students/TAs/Professors?
+  * I did not collaborate with others on this assignment.
 * Did you use any external resources? 
-  * (tbd if any)
-  * (tbd if any)
-  * (tbd if any)
+  * [A* search algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm)
+  * [Path Planning - A*](https://www.youtube.com/watch?v=icZj67PTFhc)
+  * [std.container.rbtree](https://dlang.org/library/std/container/rbtree/red_black_tree.html)
+  * [D*](https://en.wikipedia.org/wiki/D*)
 * (Optional) What was the most interesting part of the assignment? How would you improve this assignment?
 
 # Assignment
