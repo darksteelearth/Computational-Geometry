@@ -50,7 +50,23 @@ struct LineSegment{
 Point2 GetSegmentIntersection(LineSegment s1, LineSegment s2){
 	Point2 result;
 
-    // TODO
+    Point2 A = s1.v1;
+    Point2 B = s1.v2;
+    Point2 C = s2.v1;
+    Point2 D = s2.v2;
+
+    Vector2f AB = B - A;
+    Vector2f AC = C - A;
+    Vector2f CD = D - C;
+
+    if (AB.Cross(CD) == 0) // If both lines are parallel or collinear
+    {
+        return Point2(float.nan, float.nan);
+    }
+
+    float t1 = AC.Cross(CD) / AB.Cross(CD);
+
+    result = A + AB * t1;
 
 	return result;	
 } 
@@ -110,8 +126,8 @@ struct Vector2f{
 	}
 
     /// Handle scalar multiplication
-	Vector2f opBinary(string op="*")(float s)
-        if(op != "-" && op != "+")
+	Vector2f opBinary(string op)(float s)
+        if(op == "*" || op == "/")
 	{	
 		Vector2f result;
  		mixin("result.x = x"~op~"s;"); 

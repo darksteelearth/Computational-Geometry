@@ -16,12 +16,48 @@ App myApp;
 // Two different triangles
 Triangle2[] gTriangles;
 
+/// Helper method to calculate the midpoint of the line formed by v1 and v2
+Point2 Midpoint(Vertex2 v1, Vertex2 v2) {
+    Point2 midpoint;
 
+    midpoint.x = (v1.x + v2.x) / 2;
+    midpoint.y = (v1.y + v2.y) / 2;
+
+    return midpoint;
+}
+
+/// Helper method to calculate the slope of the line formed by v1 and v2
+float Slope(Vertex2 v1, Vertex2 v2) {
+    if (v1.x == v2.x) { // If slope is infinite, return a sufficiently large value
+        return 100000f;
+    }
+    return (v2.y - v1.y) / (v2.x - v1.x);
+}
 
 /// Returns a perpendicular bisector given two points
 LineSegment PerpendicularBisector(Vertex2 v1, Vertex2 v2){
     LineSegment result;
-    // TODO
+    
+    Point2 midpoint = Midpoint(v1, v2);
+    float lineSlope = Slope(v1, v2);
+    float bisectorSlope;
+
+    if (lineSlope == 0) // If bisector slope is infinite
+    {
+        bisectorSlope = -100000f;
+    }
+    else
+    {
+        bisectorSlope = -1.0f / lineSlope;
+    }
+
+    float scale = 200.0f;
+    result.v1.x = midpoint.x + scale;
+    result.v1.y = midpoint.y + bisectorSlope * scale;
+
+    result.v2.x = midpoint.x - scale;
+    result.v2.y = midpoint.y - bisectorSlope * scale;
+    
     return result;
 }
 
@@ -31,7 +67,14 @@ LineSegment PerpendicularBisector(Vertex2 v1, Vertex2 v2){
 Circle ComputeCircumCircle(Triangle2 t, LineSegment bisector1,
 						 LineSegment bisector2){
 	Circle result;
-        // TODO
+        
+    result.center = GetSegmentIntersection(bisector1, bisector2);
+
+    Vertex2 tVertex = t.v1;
+
+    // Distance between the circumcenter and a vertex
+    result.radius = sqrt(pow(tVertex.x - result.center.x, 2) + pow(tVertex.y - result.center.y, 2));
+
 	return result;
 }
 
