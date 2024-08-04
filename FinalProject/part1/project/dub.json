@@ -1,0 +1,14 @@
+{
+	"authors": [
+		"Jeffrey Chin"
+	],
+	"copyright": "Copyright © 2024, Jeffrey Chin",
+	"dependencies": {
+		"bindbc-sdl": "~>1.2.4"
+	},
+	"description": "Zooming Voronoi Fractal",
+	"license": "proprietary",
+	"name": "project",
+    "sourcePaths"         : ["source/"],
+    "importPaths"         : ["source/"]
+}
