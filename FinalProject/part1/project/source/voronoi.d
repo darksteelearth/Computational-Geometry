@@ -78,6 +78,17 @@ auto voronoiDiagram(Point[] points)
             Point start;
             Point end;
 
+            // Out-of-bounds edges:
+            if ((edge.start.x < 0 && edge.end.x < 0) || (edge.start.x > windowX && edge.end.x > windowX))
+            {
+                continue;
+            }
+
+            if ((edge.start.y < 0 && edge.end.y < 0) || (edge.start.y > windowY && edge.end.y > windowY))
+            {
+                continue;
+            }
+
             if (edge.direction)
             {
                 start = edge.start;
@@ -109,15 +120,6 @@ auto voronoiDiagram(Point[] points)
                 else if (edge.direction.x < 0) 
                 {
                     scaleFactorX = -edge.end.x / edge.direction.x;
-                }
-
-                // Out-of-bounds edges:
-                if ((edge.start.x < 0 && edge.end.x < 0) || (edge.start.x > windowX && edge.end.x > windowX)) {
-                    scaleFactorX = -scaleFactorX;
-                }
-
-                if ((edge.start.y < 0 && edge.end.y < 0) || (edge.start.y > windowY && edge.end.y > windowY)) {
-                    scaleFactorY = -scaleFactorY;
                 }
 
                 float scale = max(scaleFactorX, scaleFactorY);

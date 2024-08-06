@@ -21,11 +21,10 @@ VoronoiDiagram currentIteration;
 VoronoiDiagram nextIteration;
 
 int time = 0; // the current elapsed time (resets periodically)
-int tempTotalTime; // temporary variable for the total time elapsed
 float scaleFactor = 1.0f; // the current scale factor
 float growthFactor = 1.01f; // the speed of the zoom
 float scaleTotal; // cumulative scale factor
-int generationInterval = 50; // time between diagram generations
+int generationInterval = 100; // time between diagram generations
 
 // Helper function for drawing line segments
 void DrawLineSegment(SDL_Renderer* renderer, LineSegment l){
@@ -47,6 +46,7 @@ void HandleKeyboard(){
 
 }
 
+// Helper function to scale and draw edges
 void scaleEdges(SDL_Renderer* renderer, LineSegment[] edges, float scaleFactor) {
     for (int j = 0; j < edges.length; j++)
     {
@@ -56,6 +56,7 @@ void scaleEdges(SDL_Renderer* renderer, LineSegment[] edges, float scaleFactor) 
     }
 }
 
+// Helper function to scale and draw sites
 void scaleSites(SDL_Renderer* renderer, Point[] sites, float scaleFactor) {
     for (int i = 0; i < sites.length; i++)
     {
@@ -65,13 +66,14 @@ void scaleSites(SDL_Renderer* renderer, Point[] sites, float scaleFactor) {
     }
 }
 
+// Returns the next Voronoi diagram following the current iteration
 auto getNextIteration(float scaleFactor, float scaleTotal) {
     LineSegment[] newEdges;
     Point[] sites;
     auto newSites = redBlackTree!((a, b) => comparePoints(a, b), false, Point);
 
-    auto rightBound = ((windowX / 2) + 300) * scaleTotal;
-    auto bottomBound = ((windowY / 2) + 300) * scaleTotal;
+    double rightBound = ((windowX / 2) + windowX) * scaleTotal;
+    double bottomBound = ((windowY / 2) + windowY) * scaleTotal;
 
     if (currentIteration)
     {
@@ -122,17 +124,25 @@ void HandleGraphics(SDL_Renderer* renderer){
     time++;
     scaleFactor = pow(growthFactor, time);
 
-    if (scaleTotal < 100) {
-        tempTotalTime++;
-        scaleTotal = pow(growthFactor, tempTotalTime);
-    }
-
     if (time % generationInterval == 1) {
-        if (currentIteration is null) 
+        if (currentIteration is null)  // Starting diagram has not been initialized
         {
-            currentIteration = getNextIteration(growthFactor, growthFactor);
+            int i = 1; // The current iteration
             auto nextScaleFactor = pow(growthFactor, generationInterval + 1);
-            nextIteration = getNextIteration(nextScaleFactor, scaleTotal);
+            auto firstIteration = getNextIteration(growthFactor, growthFactor);
+
+            // Iterate a couple of times to fill the window
+            while (true) {
+                currentIteration = i == 1 ? firstIteration : nextIteration;
+                scaleTotal = pow(growthFactor, (generationInterval * i) + 1);
+                nextIteration = getNextIteration(nextScaleFactor, scaleTotal);
+
+                if (scaleTotal > 400) { // Limit the number of initial iterations
+                    break;
+                }
+
+                i++;
+            }
         } 
         else 
         {
@@ -151,6 +161,7 @@ void HandleGraphics(SDL_Renderer* renderer){
     scaleEdges(renderer, currentIteration.edges, scaleFactor);
 }
 
+// Function for measuring the performance of voronoiDiagram
 void testVoronoi() {
     auto pointSet = redBlackTree!((a, b) => comparePoints(a, b), false, Point);
 
@@ -175,10 +186,7 @@ void testVoronoi() {
 }
 
 void main(string[] args)
-{    
-    tempTotalTime = generationInterval;
-    scaleTotal = pow(growthFactor, tempTotalTime);
-
+{   
     myApp.SetEventHandler(&HandleEvents); 
     myApp.SetKeyboardHandler(&HandleKeyboard); 
     myApp.SetGraphicsHandler(&HandleGraphics); 
