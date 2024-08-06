@@ -149,6 +149,17 @@ class Arc {
     }
 }
 
+// Class for a Voronoi diagram
+class VoronoiDiagram {
+    LineSegment[] edges;
+    Point[] sites;
+
+    this(LineSegment[] edges, Point[] sites) {
+        this.edges = edges;
+        this.sites = sites;
+    }
+}
+
 // Comparator function for points
 int comparePoints(const ref Point a, const ref Point b) {
     if (a.y < b.y) 
@@ -355,7 +366,7 @@ auto getOpposingVectors(double slope) {
 }
 
 // Clips the endpoints of a line segment using the Liang-Barsky algorithm
-bool clipLine(ref LineSegment line, int minX, int minY, int maxX, int maxY) {
+bool clipLine(ref LineSegment line, double minX, double minY, double maxX, double maxY) {
     auto x1 = line.v1.x;
     auto y1 = line.v1.y;
     auto x2 = line.v2.x;
@@ -407,6 +418,6 @@ bool clipLine(ref LineSegment line, int minX, int minY, int maxX, int maxY) {
 }
 
 // Returns a bool indicating whether a given point is within the given x- and y-bounds
-bool pointOutsideBox(Point point, int minX, int minY, int maxX, int maxY) {
+bool pointOutsideBox(Point point, double minX, double minY, double maxX, double maxY) {
     return (point.x < minX || point.x > maxX || point.y < minY || point.y > maxY);
 }

@@ -141,7 +141,7 @@ struct App{
             PFNKeyboardHandler();
 
             // Clear the screen 
-            SDL_SetRenderDrawColor(mRenderer, 0x00,0x00,0x00,0xFF);
+            SDL_SetRenderDrawColor(mRenderer, 0x22,0x22,0x55,0xFF);
             SDL_RenderClear(mRenderer);
 
             PFNGraphicsHandler(mRenderer);
