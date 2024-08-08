@@ -20,11 +20,14 @@ App myApp;
 VoronoiDiagram currentIteration;
 VoronoiDiagram nextIteration;
 
+enum Speed {FAST, NORMAL, SLOW};
+
 int time = 0; // the current elapsed time (resets periodically)
 float scaleFactor = 1.0f; // the current scale factor
-float growthFactor = 1.01f; // the speed of the zoom
-float scaleTotal; // cumulative scale factor
+float growthFactor; // the scaling rate
+float scaleTotal; // the cumulative scale factor
 int generationInterval = 100; // time between diagram generations
+Speed animationSpeed = Speed.NORMAL; // the speed of the zoom
 
 // Helper function for drawing line segments
 void DrawLineSegment(SDL_Renderer* renderer, LineSegment l){
@@ -187,6 +190,22 @@ void testVoronoi() {
 
 void main(string[] args)
 {   
+    switch(animationSpeed) {
+        case Speed.FAST: {
+            growthFactor = 1.02f;
+            break;
+        }
+        case Speed.NORMAL: {
+            growthFactor = 1.01f;
+            break;
+        }
+        case Speed.SLOW: {
+            growthFactor = 1.005f;
+            break;
+        }
+        default: growthFactor = 1.01f;
+    }
+
     myApp.SetEventHandler(&HandleEvents); 
     myApp.SetKeyboardHandler(&HandleKeyboard); 
     myApp.SetGraphicsHandler(&HandleGraphics); 

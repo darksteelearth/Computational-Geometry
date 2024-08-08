@@ -6,7 +6,7 @@
 	"dependencies": {
 		"bindbc-sdl": "~>1.2.4"
 	},
-	"description": "Zooming Voronoi Fractal",
+	"description": "Infinitely Generating Voronoi Fractal",
 	"license": "proprietary",
 	"name": "project",
     "sourcePaths"         : ["source/"],
