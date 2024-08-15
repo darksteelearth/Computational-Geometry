@@ -2,13 +2,15 @@
 
 *TODO*: Please edit the following information in your assignment
 
-* Name: 
-* How many hours did it take you to complete this assignment? 
-* Did you collaborate or share ideas with any other students/TAs/Professors? 
+* Name: Jeffrey Chin
+* How many hours did it take you to complete this assignment?
+  * It took me about 3 weeks (over 50 hours) to complete this assignment.
+* Did you collaborate or share ideas with any other students/TAs/Professors?
+  * I did not collaborate or share ideas with any other students, TAs, or professors.
 * Did you use any external resources? 
-  * (tbd if any)
-  * (tbd if any)
-  * (tbd if any)
+  * S. Fortune, “A sweepline algorithm for Voronoi diagrams,” *Proceedings of the Second ACM Symposium on Computational Geometry*, 313-322, 1986.
+  * S. Strbac-Savic and M. Tomasevic, “Comparative performance evaluation of the AVL and red-black trees,” *ACM International Conference Proceeding Series*, 14-19, 2012.
+  * T. Garipov, “Implementation of algorithms for construction of Voronoi diagram,” May 13, 2020. Accessed: Aug. 14, 2024. [Online]. Available: https://timgaripov.github.io/static/files/mit_6_850_report.pdf.
 * (Optional) What was the most interesting part of the assignment? How would you improve this assignment?
 
 # Assignment
